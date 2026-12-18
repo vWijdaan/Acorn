@@ -1,6 +1,6 @@
 module asynchronous_FIFO #(
   parameter int                 DATA_WIDTH = 32,
-  parameter int                 DEPTH = 32 // Power of 2
+  parameter int                 DEPTH = 32 // Power of 2, at least 2
 )(
   input  logic                  write_clock,
   input  logic                  read_clock,
@@ -41,9 +41,8 @@ module asynchronous_FIFO #(
 
   always_comb begin
     gray_write_pointer = write_pointer ^ (write_pointer >> 1);
-    full = gray_write_pointer[POINTER_WIDTH] != crossed_gray_read_pointer[POINTER_WIDTH] &&
-           gray_write_pointer[POINTER_WIDTH-1] != crossed_gray_read_pointer[POINTER_WIDTH-1] &&
-           gray_write_pointer[POINTER_WIDTH-2:0] == crossed_gray_read_pointer[POINTER_WIDTH-2:0];
+    // Full when only the top two bits differ
+    full = gray_write_pointer == (crossed_gray_read_pointer ^ ('b11 << (POINTER_WIDTH-1)));
   end
 
   always_ff @(posedge read_clock) begin
