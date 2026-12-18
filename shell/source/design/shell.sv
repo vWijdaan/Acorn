@@ -250,7 +250,7 @@ module shell #(
   assign AXIL_bresp   = '0;
 
   // Trigger write when we have both address and data latched
-  assign write_enable  = awaddr_valid & wdata_valid & ~AXIL_bvalid;
+  assign write_enable  = awaddr_valid & wdata_valid;
   assign write_data    = wdata_latched;
   // Convert byte address to word address
   assign write_address = awaddr_latched[AXIL_ADDRESS_WIDTH-1 : ADDRESS_LSB];
@@ -289,7 +289,7 @@ module shell #(
   assign AXIL_rdata   = read_data;
 
   // Trigger read when we have an address and we aren't currently writing
-  assign read_enable  = araddr_valid & ~AXIL_rvalid & ~write_enable;
+  assign read_enable  = araddr_valid & ~write_enable;
   // Convert byte address to word address
   assign read_address = araddr_latched[AXIL_ADDRESS_WIDTH-1 : ADDRESS_LSB];
 
