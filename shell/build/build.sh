@@ -45,10 +45,6 @@ clean() {
     rm -rf "$BUILD_DIR" "$BUILD_TCL" .Xil *.jou *.log
 }
 
-generate_rtl() {
-    echo "[*] Generating RTL from Hardcaml..."
-}
-
 flash_fpga() {
     echo "[*] Flashing FPGA..."
     if [ ! -x "$FLASH_TOOL" ]; then echo "Error: Flash tool missing at $FLASH_TOOL"; exit 1; fi
@@ -130,7 +126,6 @@ fi
 
 # 1. Run Vivado (Build or Setup)
 if [ "$SKIP_VIVADO" -eq 0 ]; then
-    generate_rtl
     setup_vivado
     generate_tcl
     
