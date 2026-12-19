@@ -81,7 +81,6 @@ module shell #(
   logic                          read_enable;
   logic [AXIL_DATA_WIDTH-1:0]    read_data;
   logic [ADDRESS_WIDTH-1:0]      read_address;
-  logic                          read_pending;
   logic [AXIL_DATA_WIDTH-1:0]    doutb;
 
   logic                          araddr_valid;
@@ -263,7 +262,6 @@ module shell #(
       araddr_valid   <= '0;
       araddr_latched <= '0;
       AXIL_rvalid    <= '0;
-      read_pending   <= '0;
     end else begin
       // Latch Read Address
       if (AXIL_arvalid && AXIL_arready) begin
@@ -274,13 +272,7 @@ module shell #(
       // Execute Read
       if (read_enable) begin
         araddr_valid <= 1'b0;
-        read_pending <= 1'b1;
-      end
-      
-      // Wait
-      if (read_pending) begin
         AXIL_rvalid  <= 1'b1;
-        read_pending <= 1'b0;
       end
       
       // Handle Response Handshake
