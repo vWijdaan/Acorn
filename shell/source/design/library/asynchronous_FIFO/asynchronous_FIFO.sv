@@ -1,3 +1,4 @@
+// Reset both sides together, and hold both until each clock has had an edge. They may then leave in either order
 module asynchronous_FIFO #(
   parameter int                 DATA_WIDTH = 32,
   parameter int                 DEPTH = 32 // Power of 2, at least 2

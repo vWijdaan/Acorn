@@ -17,7 +17,7 @@ module shell #(
   localparam integer AXIS_DATA_WIDTH    = 64;
   // AXI4-Lite data width
   localparam integer AXIL_DATA_WIDTH    = 32;
-  // AXI4-Lite address width
+  // AXI4-Lite address width. Higher address bits are ignored, so the 2 KiB map repeats through its window
   localparam integer AXIL_ADDRESS_WIDTH = 11;
   // Calculate the LSB of the address to align to data width (e.g., 32-bit = 4 bytes = 2 bits shift)
   localparam integer ADDRESS_LSB        = $clog2(AXIL_DATA_WIDTH/8);
@@ -208,6 +208,8 @@ module shell #(
   // --------------------------------------------------------------------
   // AXI-Lite Writes
   // --------------------------------------------------------------------
+
+  // AXIL_wstrb is ignored, so software must write whole 32-bit words
 
   always_ff @(posedge AXI_clock) begin
     if (~AXI_reset_n) begin
